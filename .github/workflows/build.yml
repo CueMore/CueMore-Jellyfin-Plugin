@@ -129,6 +129,15 @@ jobs:
           OVERVIEW="Automatic scrobbling to your CueMore profile."
           IMG="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/branding/cuemore.png"
 
+          # The tag may point at a commit behind main, and the tracked
+          # build.yaml was overwritten during the builds — stash it, then
+          # move to latest main BEFORE writing manifests. Committing on top
+          # of main (instead of cherry-picking) avoids manifest conflicts.
+          # The built zips are untracked, so they survive the checkout.
+          git stash push -m "wip" || true
+          git fetch "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+          git checkout -B manifest-push FETCH_HEAD
+
           # Keep version history: merge the new entries with whatever the
           # manifests already list, dedupe by version+ABI (new wins), sort
           # newest-first, and cap each ABI at 8 entries so the file stays small.
@@ -164,12 +173,4 @@ jobs:
           git config user.email actions@github.com
           git add manifest.json lts/manifest.json
           git commit -m "chore: update plugin manifests for ${TAG}" || { echo "manifests unchanged"; exit 0; }
-          # The tag may point at a commit behind main, and the build can leave
-          # tracked files dirty — stash them, then cherry-pick the manifest
-          # commit onto main so the push is always a fast-forward.
-          MANIFEST_COMMIT=$(git rev-parse HEAD)
-          git stash push -m "wip" || true
-          git fetch "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
-          git checkout -B manifest-push FETCH_HEAD
-          git cherry-pick "$MANIFEST_COMMIT"
           git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
