@@ -13,6 +13,8 @@ public class PluginConfiguration : BasePluginConfiguration
         UserLinks = new List<UserLink>();
         ScrobblePlaying = true;
         ScrobbleWatched = true;
+        MinimumRuntimeMinutes = 5;
+        IgnoreItemsWithoutProviderIds = true;
     }
 
     /// <summary>
@@ -31,6 +33,19 @@ public class PluginConfiguration : BasePluginConfiguration
 
     /// <summary>Send ItemMarkedPlayed events (manual marks and auto-played flips).</summary>
     public bool ScrobbleWatched { get; set; }
+
+    /// <summary>
+    /// Items shorter than this many minutes are never scrobbled — keeps
+    /// trailers, pre-rolls and intro-plugin videos out of watch history.
+    /// Set to 0 to disable the runtime filter.
+    /// </summary>
+    public double MinimumRuntimeMinutes { get; set; }
+
+    /// <summary>
+    /// Skip items that carry no TMDB/IMDb/TVDB provider id. Without one the
+    /// backend can only guess by title, which produces false matches.
+    /// </summary>
+    public bool IgnoreItemsWithoutProviderIds { get; set; }
 
     public DateTime? LastScrobbleAt { get; set; }
 

@@ -175,6 +175,8 @@ public class CueMoreController : ControllerBase
             ApiBaseUrl = cfg.ApiBaseUrl,
             ScrobblePlaying = cfg.ScrobblePlaying,
             ScrobbleWatched = cfg.ScrobbleWatched,
+            MinimumRuntimeMinutes = cfg.MinimumRuntimeMinutes,
+            IgnoreItemsWithoutProviderIds = cfg.IgnoreItemsWithoutProviderIds,
             LastScrobbleAt = cfg.LastScrobbleAt,
             ScrobbleCount = cfg.ScrobbleCount
         };
@@ -195,6 +197,8 @@ public class CueMoreController : ControllerBase
         }
         if (dto.ScrobblePlaying.HasValue) cfg.ScrobblePlaying = dto.ScrobblePlaying.Value;
         if (dto.ScrobbleWatched.HasValue) cfg.ScrobbleWatched = dto.ScrobbleWatched.Value;
+        if (dto.MinimumRuntimeMinutes.HasValue) cfg.MinimumRuntimeMinutes = Math.Max(0, dto.MinimumRuntimeMinutes.Value);
+        if (dto.IgnoreItemsWithoutProviderIds.HasValue) cfg.IgnoreItemsWithoutProviderIds = dto.IgnoreItemsWithoutProviderIds.Value;
 
         Plugin.Instance!.SaveConfiguration();
         return NoContent();
@@ -251,6 +255,8 @@ public class StatusSnapshot
     public string ApiBaseUrl { get; set; } = string.Empty;
     public bool ScrobblePlaying { get; set; }
     public bool ScrobbleWatched { get; set; }
+    public double MinimumRuntimeMinutes { get; set; }
+    public bool IgnoreItemsWithoutProviderIds { get; set; }
     public DateTime? LastScrobbleAt { get; set; }
     public long ScrobbleCount { get; set; }
 }
@@ -260,4 +266,6 @@ public class SettingsUpdateDto
     public string? ApiBaseUrl { get; set; }
     public bool? ScrobblePlaying { get; set; }
     public bool? ScrobbleWatched { get; set; }
+    public double? MinimumRuntimeMinutes { get; set; }
+    public bool? IgnoreItemsWithoutProviderIds { get; set; }
 }

@@ -30,9 +30,11 @@ namespace Jellyfin.Plugin.CueMore.Scrobbling;
 ///     the observed flip means the watch is recorded even when the client
 ///     never reports the item as stopped — e.g. autoplay into the next episode)
 ///
-/// Only Movie and Episode items are dispatched, and only for Jellyfin
-/// accounts paired with a CueMore account. Failures are logged and
-/// swallowed — scrobble must never break playback.
+/// Only Movie and Episode items are dispatched — virtual items, items
+/// under MinimumRuntimeMinutes, and (optionally) items without TMDB/IMDb/
+/// TVDB ids are dropped before anything leaves the server. Events are only
+/// sent for Jellyfin accounts paired with a CueMore account. Failures are
+/// logged and swallowed — scrobble must never break playback.
 /// </summary>
 public class ScrobbleManager : IHostedService
 {
@@ -96,6 +98,7 @@ public class ScrobbleManager : IHostedService
             _progress.Seed(key, DateTime.UtcNow);
 
             if (e.Item == null || e.Session == null) return;
+            if (!ShouldDispatch(e.Item)) return;
             _ = DispatchAsync(e.Item, e.Session, "PlaybackStart", e.PlaybackPositionTicks ?? 0, e.IsPaused, played: false);
         }
         catch (Exception ex)
@@ -109,6 +112,7 @@ public class ScrobbleManager : IHostedService
         try
         {
             if (e.Item == null || e.Session == null) return;
+            if (!ShouldDispatch(e.Item)) return;
             var key = SessionKey(e);
             if (!_progress.ShouldDispatch(key, DateTime.UtcNow)) return;
 
@@ -127,6 +131,7 @@ public class ScrobbleManager : IHostedService
             var key = SessionKey(e);
             _progress.Remove(key);
             if (e.Item == null || e.Session == null) return;
+            if (!ShouldDispatch(e.Item)) return;
 
             var positionTicks = e.PlaybackPositionTicks ?? 0;
             var runtimeTicks = e.Item.RunTimeTicks ?? 0;
@@ -280,7 +285,44 @@ public class ScrobbleManager : IHostedService
     private bool ShouldDispatch(BaseItem? item)
     {
         if (item == null) return false;
-        return item is Movie || item is Episode;
+        if (item is not (Movie or Episode)) return false;
+
+        // Virtual items are generated on the fly (intro/pre-roll plugins,
+        // trickplay, etc.) and have no library folder backing them.
+        if (item.LocationType == LocationType.Virtual) return false;
+
+        var config = Plugin.Instance?.Configuration;
+        if (config == null) return false;
+
+        // Unknown runtime (0) is allowed through — the backend still
+        // validates. A known-but-short runtime is a trailer/pre-roll.
+        var runtimeTicks = item.RunTimeTicks ?? 0;
+        var minTicks = (long)TimeSpan.FromMinutes(Math.Max(0, config.MinimumRuntimeMinutes)).Ticks;
+        if (runtimeTicks > 0 && runtimeTicks < minTicks) return false;
+
+        if (config.IgnoreItemsWithoutProviderIds && !HasScrobbleProviderId(item)) return false;
+
+        return true;
+    }
+
+    private static bool HasScrobbleProviderId(BaseItem item)
+        => HasProviderId(item.ProviderIds)
+           || (item is Episode episode && HasProviderId(episode.Series?.ProviderIds));
+
+    private static bool HasProviderId(IReadOnlyDictionary<string, string>? ids)
+    {
+        if (ids == null) return false;
+        foreach (var (key, value) in ids)
+        {
+            if (string.IsNullOrEmpty(value)) continue;
+            if (key.Equals("Tmdb", StringComparison.OrdinalIgnoreCase) ||
+                key.Equals("Imdb", StringComparison.OrdinalIgnoreCase) ||
+                key.Equals("Tvdb", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static string SessionKey(PlaybackProgressEventArgs e)

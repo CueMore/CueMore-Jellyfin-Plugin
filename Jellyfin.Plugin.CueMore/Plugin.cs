@@ -14,17 +14,6 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         : base(applicationPaths, xmlSerializer)
     {
         Instance = this;
-
-        // One-time migration: installs that saved the old localhost or
-        // pre-rebrand marqueehq default (or have no URL) move to CueMore.
-        var cfg = Configuration;
-        if (string.IsNullOrWhiteSpace(cfg.ApiBaseUrl) ||
-            cfg.ApiBaseUrl.StartsWith("http://localhost", StringComparison.OrdinalIgnoreCase) ||
-            cfg.ApiBaseUrl.Contains("marqueehq.vercel.app", StringComparison.OrdinalIgnoreCase))
-        {
-            cfg.ApiBaseUrl = "https://cuemore.vercel.app";
-            SaveConfiguration();
-        }
     }
 
     public static Plugin? Instance { get; private set; }
