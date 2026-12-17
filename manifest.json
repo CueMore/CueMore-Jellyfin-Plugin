@@ -9,12 +9,12 @@
     "imageUrl": "https://raw.githubusercontent.com/CueMore/CueMore-Jellyfin-Plugin/main/branding/cuemore.png",
     "versions": [
       {
-        "version": "0.3.3.0",
-        "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.3",
-        "targetAbi": "12.0.0.0",
-        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.3/cuemore_0.3.3.0_net10.zip",
-        "checksum": "ee75de67bea6e617854acdb1edfc29ed",
-        "timestamp": "2026-12-06T18:30:29Z"
+        "version": "0.3.4.0",
+        "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.4",
+        "targetAbi": "10.11.8.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.4/cuemore_0.3.4.0_net9.zip",
+        "checksum": "af8a54510fecb6effbba08ea3fbdbaf2",
+        "timestamp": "2026-12-17T21:11:54Z"
       },
       {
         "version": "0.3.3.0",
@@ -27,17 +27,33 @@
       {
         "version": "0.3.2.0",
         "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.2",
-        "targetAbi": "12.0.0.0",
-        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.2/cuemore_0.3.2.0_net10.zip",
-        "checksum": "55c175abf16c6bcd6981507be3490357",
+        "targetAbi": "10.11.8.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.2/cuemore_0.3.2.0_net9.zip",
+        "checksum": "738ec2104ebd887c06fe895a787d202f",
         "timestamp": "2026-11-19T17:35:34Z"
+      },
+      {
+        "version": "0.3.4.0",
+        "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.4",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.4/cuemore_0.3.4.0_net10.zip",
+        "checksum": "267eba27773ca5d95621020f8baeecb2",
+        "timestamp": "2026-12-17T21:11:54Z"
+      },
+      {
+        "version": "0.3.3.0",
+        "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.3",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.3/cuemore_0.3.3.0_net10.zip",
+        "checksum": "ee75de67bea6e617854acdb1edfc29ed",
+        "timestamp": "2026-12-06T18:30:29Z"
       },
       {
         "version": "0.3.2.0",
         "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.2",
-        "targetAbi": "10.11.8.0",
-        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.2/cuemore_0.3.2.0_net9.zip",
-        "checksum": "738ec2104ebd887c06fe895a787d202f",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.2/cuemore_0.3.2.0_net10.zip",
+        "checksum": "55c175abf16c6bcd6981507be3490357",
         "timestamp": "2026-11-19T17:35:34Z"
       }
     ]

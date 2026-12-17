@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/CueMore/CueMore-Jellyfin-Plugin/main/branding/cuemore.png",
     "versions": [
       {
+        "version": "0.3.4.0",
+        "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.4",
+        "targetAbi": "10.10.7.0",
+        "sourceUrl": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/download/v0.3.4/cuemore_0.3.4.0_net8.zip",
+        "checksum": "98c12a8f1e1272446552635772348416",
+        "timestamp": "2026-12-17T21:11:54Z"
+      },
+      {
         "version": "0.3.3.0",
         "changelog": "https://github.com/CueMore/CueMore-Jellyfin-Plugin/releases/tag/v0.3.3",
         "targetAbi": "10.10.7.0",
