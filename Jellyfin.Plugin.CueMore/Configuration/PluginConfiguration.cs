@@ -14,7 +14,6 @@ public class PluginConfiguration : BasePluginConfiguration
         ScrobblePlaying = true;
         ScrobbleWatched = true;
         MinimumRuntimeMinutes = 5;
-        IgnoreItemsWithoutProviderIds = true;
     }
 
     /// <summary>
@@ -40,12 +39,6 @@ public class PluginConfiguration : BasePluginConfiguration
     /// Set to 0 to disable the runtime filter.
     /// </summary>
     public double MinimumRuntimeMinutes { get; set; }
-
-    /// <summary>
-    /// Skip items that carry no TMDB/IMDb/TVDB provider id. Without one the
-    /// backend can only guess by title, which produces false matches.
-    /// </summary>
-    public bool IgnoreItemsWithoutProviderIds { get; set; }
 
     public DateTime? LastScrobbleAt { get; set; }
 

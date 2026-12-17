@@ -300,29 +300,11 @@ public class ScrobbleManager : IHostedService
         var minTicks = (long)TimeSpan.FromMinutes(Math.Max(0, config.MinimumRuntimeMinutes)).Ticks;
         if (runtimeTicks > 0 && runtimeTicks < minTicks) return false;
 
-        if (config.IgnoreItemsWithoutProviderIds && !HasScrobbleProviderId(item)) return false;
+        // Provider-id filtering is handled server-side: CueMore title-matches
+        // long-form items and explicit played marks, so dropping id-less items
+        // here would hide real watches (e.g. indie films Jellyfin can't ID).
 
         return true;
-    }
-
-    private static bool HasScrobbleProviderId(BaseItem item)
-        => HasProviderId(item.ProviderIds)
-           || (item is Episode episode && HasProviderId(episode.Series?.ProviderIds));
-
-    private static bool HasProviderId(IReadOnlyDictionary<string, string>? ids)
-    {
-        if (ids == null) return false;
-        foreach (var (key, value) in ids)
-        {
-            if (string.IsNullOrEmpty(value)) continue;
-            if (key.Equals("Tmdb", StringComparison.OrdinalIgnoreCase) ||
-                key.Equals("Imdb", StringComparison.OrdinalIgnoreCase) ||
-                key.Equals("Tvdb", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static string SessionKey(PlaybackProgressEventArgs e)

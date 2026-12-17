@@ -145,16 +145,8 @@
         <p class="fieldDescription">
           Items shorter than this are never scrobbled — keeps trailers and
           intro/pre-roll videos out of your history. Set to 0 to disable.
-        </p>
-        <div class="checkboxContainer">
-          <label>
-            <input type="checkbox" is="emby-checkbox" id="mqIgnoreNoProviderIds" />
-            <span>Ignore items without TMDB/IMDb/TVDB ids</span>
-          </label>
-        </div>
-        <p class="fieldDescription">
-          Local or unindexed files have no provider ids and can only be
-          matched by title, which sometimes hits the wrong movie or show.
+          Items without TMDB/IMDb/TVDB ids are matched by title on the
+          CueMore side.
         </p>
       </div>
 
@@ -276,8 +268,6 @@
         $('mqToggleWatched').checked = !!snapshot.ScrobbleWatched;
         var minRuntime = $('mqMinRuntime');
         if (minRuntime) minRuntime.value = snapshot.MinimumRuntimeMinutes ?? 5;
-        var ignoreIds = $('mqIgnoreNoProviderIds');
-        if (ignoreIds) ignoreIds.checked = snapshot.IgnoreItemsWithoutProviderIds !== false;
         renderUserOptions();
         renderSelected();
       }).catch(function (err) {
@@ -386,12 +376,10 @@
     function saveSettings() {
       Dashboard.showLoadingMsg();
       var minRuntimeEl = $('mqMinRuntime');
-      var ignoreIdsEl = $('mqIgnoreNoProviderIds');
       postJson('Settings', {
         ScrobblePlaying: $('mqTogglePlaying').checked,
         ScrobbleWatched: $('mqToggleWatched').checked,
-        MinimumRuntimeMinutes: minRuntimeEl ? Number(minRuntimeEl.value) || 0 : undefined,
-        IgnoreItemsWithoutProviderIds: ignoreIdsEl ? ignoreIdsEl.checked : undefined
+        MinimumRuntimeMinutes: minRuntimeEl ? Number(minRuntimeEl.value) || 0 : undefined
       })
         .then(function () {
           Dashboard.hideLoadingMsg();
@@ -413,9 +401,7 @@
       if (playing) playing.addEventListener('change', saveSettings);
       if (watched) watched.addEventListener('change', saveSettings);
       var minRuntimeEl = $('mqMinRuntime');
-      var ignoreIdsEl = $('mqIgnoreNoProviderIds');
       if (minRuntimeEl) minRuntimeEl.addEventListener('change', saveSettings);
-      if (ignoreIdsEl) ignoreIdsEl.addEventListener('change', saveSettings);
 
       loadUsers().then(refreshStatus);
     }
